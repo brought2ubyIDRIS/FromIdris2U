@@ -3,7 +3,7 @@
 An easy-to-read blog sharing AI-generated topics.
 
 The homepage is `index.html`, with its responsive styles in `styles.css`.
-The navigation includes a toggle between black and bright white backgrounds.
+The navigation has Black and Bright white buttons to change the page background.
 The articles are [Perseverance in the Toughest Days](https://fromidris2u.blogspot.com/2026/11/perseverance-in-toughest-days-win-by.html?m=1),
 [Alphabet and the System Inside](https://fromidris2u.blogspot.com/2026/10/alphabet-and-system-inside-uniqueness.html?m=1),
 [Routine, Mundane and The Execution of Allah's Will: An Analysis from AI](https://fromidris2u.blogspot.com/2026/10/routine-mundane-daily-allahs-will.html?m=1),

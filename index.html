@@ -26,9 +26,10 @@
             <a href="https://fromidris2u.blogspot.com/p/free-roam-world-kota-nusantara.html?m=1">2. QStrial</a>
           </div>
         </details>
-        <button id="theme-toggle" type="button" aria-label="Switch to bright white background">
-          Bright white background
-        </button>
+        <div class="theme-controls" role="group" aria-label="Choose page background">
+          <button type="button" data-theme-choice="dark" aria-pressed="true">Black</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Bright white</button>
+        </div>
       </nav>
     </header>
 
@@ -183,21 +184,18 @@
       <p>&copy; 2026 FromIdris2U. All rights reserved.</p>
     </footer>
     <script>
-      const themeToggle = document.querySelector("#theme-toggle");
       const page = document.documentElement;
+      const themeButtons = document.querySelectorAll("[data-theme-choice]");
 
-      themeToggle.addEventListener("click", () => {
-        const useLightTheme = page.dataset.theme !== "light";
-        page.dataset.theme = useLightTheme ? "light" : "dark";
-        themeToggle.textContent = useLightTheme
-          ? "Black background"
-          : "Bright white background";
-        themeToggle.setAttribute(
-          "aria-label",
-          useLightTheme
-            ? "Switch to black background"
-            : "Switch to bright white background"
-        );
+      themeButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const theme = button.dataset.themeChoice;
+          page.dataset.theme = theme;
+          document.body.style.backgroundColor = theme === "light" ? "#fff" : "#000";
+          themeButtons.forEach((choice) => {
+            choice.setAttribute("aria-pressed", String(choice === button));
+          });
+        });
       });
     </script>
   </body>
