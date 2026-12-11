@@ -1,4 +1,4 @@
-:root {
+root {
   color-scheme: dark;
   font-family: Arial, Helvetica, sans-serif;
   background: #050a12;
@@ -72,8 +72,49 @@ nav {
   gap: 1.25rem;
 }
 
-nav a {
+nav a,
+.nav-choice summary {
   font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.nav-choice {
+  position: relative;
+}
+
+.nav-choice summary {
+  padding: 0.15rem 0.65rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-choice summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-choice summary::after {
+  content: " 5be";
+}
+
+.nav-choice[open] .nav-choice-options {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  display: grid;
+  min-width: 10rem;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.nav-choice-options a {
+  font-size: 0.9rem;
   font-weight: 700;
 }
 
