@@ -88,15 +88,6 @@ nav a,
   border-radius: 999px;
   color: var(--accent);
   cursor: pointer;
-  list-style: none;
-}
-
-.nav-choice summary::-webkit-details-marker {
-  display: none;
-}
-
-.nav-choice summary::after {
-  content: " 5be";
 }
 
 .nav-choice[open] .nav-choice-options {
