@@ -1,4 +1,4 @@
-:root {
+root {
   color-scheme: dark;
   --page-background: #000;
   --foreground: #fff;
@@ -228,6 +228,23 @@ h1 {
   display: inline-block;
   margin-top: 1.25rem;
   font-weight: 700;
+}
+
+.button-link {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button-link:hover,
+.button-link:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
 }
 
 .sidebar-section h2 {
