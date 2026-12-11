@@ -3,8 +3,9 @@
 An easy-to-read blog sharing AI-generated topics.
 
 The homepage is `index.html`, with its responsive styles in `styles.css`.
-The articles are [Bicycle Leadership Analogy](https://fromidris2u.blogspot.com/2026/08/bicycle-leadership-analogy-conceptual.html)
-and [Bee’s View: Qur’anic Wisdoms and Hidden Lesson](https://fromidris2u.blogspot.com/2026/09/bees-view-quranic-wisdoms-and-hidden.html?m=1).
+The articles are [Bicycle Leadership Analogy](https://fromidris2u.blogspot.com/2026/08/bicycle-leadership-analogy-conceptual.html),
+[Bee’s View: Qur’anic Wisdoms and Hidden Lesson](https://fromidris2u.blogspot.com/2026/09/bees-view-quranic-wisdoms-and-hidden.html?m=1),
+and [How Caution Steers You Away from Harm Things](https://fromidris2u.blogspot.com/2026/09/how-caution-steers-you-away-from-harm.html?m=1).
 
 GitHub Pages can publish this repository from the `main` branch and root
 directory (`/`).
