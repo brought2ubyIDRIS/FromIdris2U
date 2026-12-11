@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,6 +26,9 @@
             <a href="https://fromidris2u.blogspot.com/p/free-roam-world-kota-nusantara.html?m=1">2. QStrial</a>
           </div>
         </details>
+        <button id="theme-toggle" type="button" aria-label="Switch to bright white background">
+          Bright white background
+        </button>
       </nav>
     </header>
 
@@ -179,5 +182,23 @@
     <footer class="site-footer">
       <p>&copy; 2026 FromIdris2U. All rights reserved.</p>
     </footer>
+    <script>
+      const themeToggle = document.querySelector("#theme-toggle");
+      const page = document.documentElement;
+
+      themeToggle.addEventListener("click", () => {
+        const useLightTheme = page.dataset.theme !== "light";
+        page.dataset.theme = useLightTheme ? "light" : "dark";
+        themeToggle.textContent = useLightTheme
+          ? "Black background"
+          : "Bright white background";
+        themeToggle.setAttribute(
+          "aria-label",
+          useLightTheme
+            ? "Switch to black background"
+            : "Switch to bright white background"
+        );
+      });
+    </script>
   </body>
 </html>

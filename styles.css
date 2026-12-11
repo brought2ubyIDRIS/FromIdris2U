@@ -1,14 +1,26 @@
-root {
+:root {
   color-scheme: dark;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #050a12;
-  color: #e8f4f7;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  --page-background: #000;
+  --foreground: #e8f4f7;
   --surface: #0c1520;
   --surface-border: #1b2a37;
   --muted: #9aabb7;
   --accent: #52d7e8;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page-background);
+  color: var(--foreground);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page-background: #fff;
+  --foreground: #111;
+  --surface: #f6f8fa;
+  --surface-border: #d0d7de;
+  --muted: #57606a;
+  --accent: #0969da;
 }
 
 * {
@@ -49,7 +61,7 @@ a:focus-visible {
 }
 
 .site-name {
-  color: #f3fbfc;
+  color: var(--foreground);
   font-size: clamp(2rem, 7vw, 3.25rem);
   font-weight: 750;
   letter-spacing: -0.045em;
@@ -69,11 +81,13 @@ a:focus-visible {
 nav {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 1.25rem;
 }
 
 nav a,
-.nav-choice summary {
+.nav-choice summary,
+#theme-toggle {
   font-size: 0.95rem;
   font-weight: 700;
 }
@@ -107,6 +121,22 @@ nav a,
 .nav-choice-options a {
   font-size: 0.9rem;
   font-weight: 700;
+}
+
+#theme-toggle {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+#theme-toggle:focus-visible,
+.nav-choice summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .page-layout {
@@ -178,7 +208,7 @@ h1 {
 }
 
 .post-card h3 a {
-  color: #e8f4f7;
+  color: var(--foreground);
 }
 
 .post-date {
