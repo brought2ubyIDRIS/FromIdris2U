@@ -84,14 +84,41 @@ nav {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.75rem;
 }
 
-nav a,
+nav > a,
 .nav-choice summary,
 .theme-controls button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--page-background);
+  color: var(--accent);
   font-size: 0.95rem;
   font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+nav > a[aria-current="page"],
+.theme-controls button[aria-pressed="true"] {
+  background: var(--foreground);
+  color: var(--page-background);
+}
+
+nav > a:hover,
+nav > a:focus-visible,
+.nav-choice summary:hover,
+.nav-choice summary:focus-visible,
+.theme-controls button:hover {
+  background: var(--foreground);
+  color: var(--page-background);
+  text-decoration: none;
 }
 
 .nav-choice {
@@ -99,11 +126,21 @@ nav a,
 }
 
 .nav-choice summary {
-  padding: 0.15rem 0.65rem;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  color: var(--accent);
+  list-style: none;
   cursor: pointer;
+}
+
+.nav-choice summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-choice summary::after {
+  margin-left: 0.4rem;
+  content: "+";
+}
+
+.nav-choice[open] summary::after {
+  content: "-";
 }
 
 .nav-choice[open] .nav-choice-options {
@@ -132,11 +169,6 @@ nav a,
 }
 
 .theme-controls button {
-  padding: 0.25rem 0.65rem;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--accent);
   cursor: pointer;
   font-family: inherit;
 }
@@ -145,11 +177,6 @@ nav a,
 .nav-choice summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-.theme-controls button[aria-pressed="true"] {
-  background: var(--foreground);
-  color: var(--page-background);
 }
 
 .page-layout {
@@ -350,7 +377,10 @@ h1 {
   }
 
   .post-card,
-  .read-link {
+  .read-link,
+  nav > a,
+  .nav-choice summary,
+  .theme-controls button {
     transition: none;
   }
 }
