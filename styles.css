@@ -318,6 +318,86 @@ h1 {
   transition: background-color 160ms ease, color 160ms ease;
 }
 
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.post-actions .read-link {
+  margin-top: 0;
+}
+
+.trivia-choice {
+  position: relative;
+}
+
+.trivia-choice summary {
+  display: inline-flex;
+  min-height: 2.45rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--highlight);
+  border-radius: 0.35rem;
+  color: var(--highlight);
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+.trivia-choice summary::-webkit-details-marker {
+  display: none;
+}
+
+.trivia-choice summary::after {
+  content: "+";
+}
+
+.trivia-choice[open] summary::after {
+  content: "-";
+}
+
+.map-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.trivia-choice summary:hover,
+.trivia-choice summary:focus-visible {
+  background: var(--highlight);
+  color: var(--page-background);
+}
+
+.trivia-choice summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.trivia-options {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  min-width: max-content;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 25%);
+}
+
+.trivia-options a {
+  font-weight: 700;
+}
+
 .read-link:hover,
 .read-link:focus-visible {
   background: var(--foreground);
