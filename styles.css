@@ -330,6 +330,10 @@ h1 {
   margin-top: 0;
 }
 
+.post-actions-stacked {
+  flex-direction: column;
+}
+
 .trivia-choice {
   position: relative;
 }
@@ -360,7 +364,8 @@ h1 {
   content: "-";
 }
 
-.microphone-icon {
+.microphone-icon,
+.video-icon {
   width: 1.1rem;
   height: 1.1rem;
   fill: none;
